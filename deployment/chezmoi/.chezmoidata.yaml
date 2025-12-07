@@ -1,0 +1,54 @@
+# Chezmoi Data Configuration for GitHub Actions Runner
+#
+# This file contains template variables for configuring your GitHub Actions runners.
+# Customize these values for your environment.
+#
+# After editing, apply with: chezmoi apply
+
+github_runner:
+  # Number of runner instances to deploy (3-5 recommended)
+  instance_count: 5
+
+  # Docker image to use
+  docker_image: "myoung34/github-runner:debian-bookworm"
+
+  # Runner scope: "repo", "org", or "ent"
+  runner_scope: "repo"
+
+  # Repository URL (for repo scope)
+  repo_url: "https://github.com/YOUR_ORG/YOUR_REPO"
+
+  # Organization name (for org scope)
+  # org_name: "YOUR_ORG_NAME"
+
+  # Enterprise name (for ent scope)
+  # enterprise_name: "YOUR_ENTERPRISE_NAME"
+
+  # GitHub Personal Access Token
+  # IMPORTANT: Store this in a secure location!
+  # Alternatively, use chezmoi's secret management or age encryption
+  access_token: "YOUR_GITHUB_PAT_TOKEN"
+
+  # Runner configuration
+  runner_group: "Default"
+  labels: "debian,docker,ephemeral,self-hosted"
+
+  # Runner working directory on host
+  work_dir_base: "/opt/github-runner"
+
+  # Ephemeral configuration
+  ephemeral: true
+  disable_auto_update: true
+
+  # Security settings
+  unset_config_vars: true
+  disable_automatic_deregistration: false
+
+  # Advanced options
+  run_as_root: true
+  start_docker_service: false
+
+# System paths
+system:
+  systemd_unit_dir: "/etc/systemd/system"
+  config_dir: "/etc/github-runner"
