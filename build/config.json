@@ -109,6 +109,13 @@
       "packages": [
         "yq"
       ]
+    },
+    {
+      "category": "browser",
+      "source": "script",
+      "packages": [
+        "chrome"
+      ]
     }
   ]
 }
