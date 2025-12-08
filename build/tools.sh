@@ -112,9 +112,9 @@ function install_powershell() {
 
 function install_chrome() {
   # Install dependencies for Chrome
+  # Use libasound2t64 for Ubuntu Noble (24.04+) or libasound2 for older versions
   apt-get install -y --no-install-recommends \
     fonts-liberation \
-    libasound2 \
     libatk-bridge2.0-0 \
     libatk1.0-0 \
     libatspi2.0-0 \
@@ -132,6 +132,10 @@ function install_chrome() {
     libxkbcommon0 \
     libxrandr2 \
     xdg-utils
+
+  # Install libasound2 or libasound2t64 depending on availability
+  ( apt-get install -y --no-install-recommends libasound2 \
+   || apt-get install -y --no-install-recommends libasound2t64 )
 
   # Download and install Chrome
   curl -sSL -o /tmp/google-chrome-stable_current_amd64.deb \
