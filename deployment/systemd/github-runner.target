@@ -1,0 +1,7 @@
+[Unit]
+Description=GitHub Actions Runner Target
+Documentation=https://github.com/myoung34/docker-github-actions-runner
+Wants=github-runner@1.service github-runner@2.service github-runner@3.service github-runner@4.service github-runner@5.service
+
+[Install]
+WantedBy=multi-user.target
